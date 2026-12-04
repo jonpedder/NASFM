@@ -1,6 +1,6 @@
 # NASFM Resource Coordination Program
 
-> **Initial architecture and scaffold only.** This repository is not a production registry, source of record, dispatch system, or representation of real-time resource availability.
+> **Phase I prototype.** This repository includes a working, organization-authenticated ArcGIS prototype plus the initial NASFM architecture scaffold. It is not a production registry, source of record, dispatch authority, or guarantee of real-time resource availability.
 
 ## Mission
 
@@ -18,7 +18,7 @@ Phase I establishes a public program entry point, department-managed resource re
 - **ArcGIS Dashboards**: role-appropriate situational views without claiming dispatch authority.
 - **ArcGIS Workflow Manager**: verification, exception, approval, and handoff workflows.
 - **NERIS–FEMA crosswalk/ETL**: versioned, reviewable, many-to-many translation; never assumed to be direct equivalence.
-- **Existing Resource Request System**: retained and adapted as an operational component rather than copied into this repository.
+- **Existing Resource Request System**: reused as the operational foundation. The `prototype/` application is an adapted, NASFM-branded deployment that retains the proven request, approval, mapping, movement, reporting, NERIS discovery, and Workflow Manager lifecycle.
 - **Later phases**: integration automation, then AVL/ArcGIS Velocity where policy, licensing, and data-sharing agreements permit.
 
 See [solution architecture](architecture/solution-architecture.md), [security and governance](architecture/security-and-governance.md), and the [data model](data-model/README.md).
@@ -34,7 +34,9 @@ Full roadmap: [docs/roadmap.md](docs/roadmap.md).
 ## Public endpoints
 
 - Project Pages site: <https://jonpedder.github.io/NASFM/>
+- NASFM ArcGIS prototype: <https://jonpedder.github.io/NASFM/prototype/>
 - **Primary OAuth redirect/callback:** <https://jonpedder.github.io/NASFM/oauth-callback.html>
+- ArcGIS Web Map item: `31c460526ac34b62b0a492fdf8299a13` (shared with the organization, not public)
 - ArcGIS public client ID: `2eURPxapfMdaZiS7`
 - Existing deployed Resource Request System: <https://jonpedder.github.io/resource-asset-management/>
 
@@ -54,6 +56,7 @@ deployment/                 Environment and OAuth guidance
 docs/                       Roadmap, traceability, decisions
 hub/                        Hub Premium implementation package
 neris-fema-crosswalk/       Versioned crosswalk template and stewardship
+prototype/                  Working ArcGIS-authenticated NASFM prototype
 survey123/                  Registry, status, and request form packages
 tests/                      Dependency-free Node tests
 workflow-manager/           Verification and approval workflow package
@@ -63,7 +66,7 @@ workflow-manager/           Verification and approval workflow package
 
 Department-designated stewards remain responsible for authoritative department and resource facts. Status reports are time-bound operational observations and must show source and freshness. Credential records support eligibility review but do not by themselves authorize deployment. A displayed resource is **not dispatched, assigned, reserved, or guaranteed available** until the responsible authorities complete their established process.
 
-This scaffold contains no production data, secrets, protected portal item IDs, tokens, or live service bindings. It contains the ArcGIS browser application's public OAuth client ID and exact redirect URI; neither is a secret. ArcGIS Hub Premium, Survey123, Dashboards, Workflow Manager, Velocity, hosting, identity, and partner systems have separate licensing and entitlement requirements that must be validated before implementation.
+The repository contains no tokens, client secrets, or embedded credentials. It does contain public ArcGIS item IDs, the public OAuth client ID, the exact redirect URI, and organization-restricted live service bindings used by the prototype; these identifiers are not secrets, and service access still requires ArcGIS sign-in and authorization. ArcGIS Hub Premium, Survey123, Dashboards, Workflow Manager, Velocity, hosting, identity, and partner systems have separate licensing and entitlement requirements that must be validated before production implementation.
 
 ## Local validation
 
@@ -77,4 +80,4 @@ node -e "JSON.parse(require('fs').readFileSync('data-model/nasfm-schema.json','u
 
 ## Status
 
-Initial public architecture/scaffold. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+ArcGIS-supported Phase I prototype with organization-authenticated data and Workflow Manager reuse. The broader registry, Survey123, Hub, Dashboard, crosswalk ETL, credential, and eligibility components remain implementation packages rather than production deployments. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
