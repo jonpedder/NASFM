@@ -12,7 +12,7 @@ const operationalUrl = 'https://jonpedder.github.io/resource-asset-management/';
 
 const requiredFiles = [
   'README.md', 'index.html', '404.html', '.nojekyll',
-  'assets/styles.css', 'assets/app.js', 'oauth-callback.html',
+  'assets/styles.css', 'assets/app.js', 'oauth-callback.html', 'config/oauth.json',
   'architecture/solution-architecture.md', 'architecture/security-and-governance.md',
   'data-model/README.md', 'data-model/schema.md', 'data-model/domains.md', 'data-model/nasfm-schema.json',
   'neris-fema-crosswalk/README.md', 'neris-fema-crosswalk/crosswalk-template.csv',
@@ -35,6 +35,20 @@ test('public URLs and current operational component are linked', () => {
   assert.ok(readme.includes(operationalUrl));
   assert.ok(index.includes(oauthUrl));
   assert.ok(index.includes(operationalUrl));
+});
+
+test('public OAuth configuration records the registered client and exact callback without a secret', () => {
+  const config = JSON.parse(read('config/oauth.json'));
+  assert.deepEqual(config, {
+    portalUrl: 'https://www.arcgis.com',
+    clientId: '2eURPxapfMdaZiS7',
+    redirectUri: oauthUrl,
+    popup: true,
+    flowType: 'implicit'
+  });
+  assert.equal(Object.hasOwn(config, 'clientSecret'), false);
+  assert.ok(read('index.html').includes('2eURPxapfMdaZiS7'));
+  assert.ok(read('deployment/oauth.md').includes('2eURPxapfMdaZiS7'));
 });
 
 test('OAuth callback uses the connected-opener IdentityManager popup contract', () => {

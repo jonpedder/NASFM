@@ -2,7 +2,7 @@
 
 ## Project status
 
-This repository is an initial public architecture/scaffold, not a production registry, dispatch system, or live operational service. Do not submit real incidents, resource locations, credentials, personal information, client IDs, portal item IDs, tokens, response hashes, or secrets in issues, tests, examples, or pull requests.
+This repository is an initial public architecture/scaffold, not a production registry, dispatch system, or live operational service. Do not submit real incidents, resource locations, credentials, personal information, unapproved portal item IDs, tokens, response hashes, client secrets, or other secrets in issues, tests, examples, or pull requests. The configured ArcGIS browser client ID is a public application identifier and may be versioned; it is not an authentication secret.
 
 ## Reporting a vulnerability
 

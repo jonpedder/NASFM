@@ -1,0 +1,7 @@
+{
+  "portalUrl": "https://www.arcgis.com",
+  "clientId": "2eURPxapfMdaZiS7",
+  "redirectUri": "https://jonpedder.github.io/NASFM/oauth-callback.html",
+  "popup": true,
+  "flowType": "implicit"
+}

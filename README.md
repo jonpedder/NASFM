@@ -35,9 +35,10 @@ Full roadmap: [docs/roadmap.md](docs/roadmap.md).
 
 - Project Pages site: <https://jonpedder.github.io/NASFM/>
 - **Primary OAuth redirect/callback:** <https://jonpedder.github.io/NASFM/oauth-callback.html>
+- ArcGIS public client ID: `2eURPxapfMdaZiS7`
 - Existing deployed Resource Request System: <https://jonpedder.github.io/resource-asset-management/>
 
-OAuth registration details are in [deployment/oauth.md](deployment/oauth.md).
+The public-client configuration is recorded in [`config/oauth.json`](config/oauth.json). OAuth registration details are in [deployment/oauth.md](deployment/oauth.md). A browser client ID is a public identifier, not a secret; no client secret belongs in this repository or Pages deployment.
 
 ## Project structure
 
@@ -46,6 +47,7 @@ OAuth registration details are in [deployment/oauth.md](deployment/oauth.md).
 applications/               Existing operational component integration notes
 architecture/               Solution, security, and governance decisions
 assets/                     Public site CSS and JavaScript
+config/                     Public browser OAuth configuration
 dashboards/                 Native dashboard design package
 data-model/                 Schema, domains, and machine-readable specification
 deployment/                 Environment and OAuth guidance
@@ -61,7 +63,7 @@ workflow-manager/           Verification and approval workflow package
 
 Department-designated stewards remain responsible for authoritative department and resource facts. Status reports are time-bound operational observations and must show source and freshness. Credential records support eligibility review but do not by themselves authorize deployment. A displayed resource is **not dispatched, assigned, reserved, or guaranteed available** until the responsible authorities complete their established process.
 
-This scaffold contains no production data, secrets, portal item IDs, OAuth client IDs, tokens, or live service bindings. ArcGIS Hub Premium, Survey123, Dashboards, Workflow Manager, Velocity, hosting, identity, and partner systems have separate licensing and entitlement requirements that must be validated before implementation.
+This scaffold contains no production data, secrets, protected portal item IDs, tokens, or live service bindings. It contains the ArcGIS browser application's public OAuth client ID and exact redirect URI; neither is a secret. ArcGIS Hub Premium, Survey123, Dashboards, Workflow Manager, Velocity, hosting, identity, and partner systems have separate licensing and entitlement requirements that must be validated before implementation.
 
 ## Local validation
 

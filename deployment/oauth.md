@@ -1,11 +1,16 @@
 # OAuth deployment
 
-**Status:** Planned
+**Status:** Public client registered; application integration is planned
 
-## Registered URLs
+## Registered application
 
+- ArcGIS public client ID: `2eURPxapfMdaZiS7`
+- Portal: `https://www.arcgis.com`
 - Root GitHub Pages URL: `https://jonpedder.github.io/NASFM/`
 - Primary OAuth redirect URL: `https://jonpedder.github.io/NASFM/oauth-callback.html`
+- Versioned public configuration: [`../config/oauth.json`](../config/oauth.json)
+
+A browser OAuth client ID identifies the application and is intentionally public. It must not be treated as a credential. No client secret is used or stored by this static Pages application.
 
 Register the callback URL exactly as shown in the ArcGIS application item used by the deployed client. Redirect matching is exact in practice: scheme, host, path, case, and trailing slash behavior matter. Use HTTPS; do not register or deploy an HTTP callback.
 
@@ -20,9 +25,10 @@ This callback assumes popup-based authentication. A redirect-only or server-side
 1. Publish the repository root to GitHub Pages over HTTPS.
 2. Create or identify the ArcGIS public client application in the target environment.
 3. Register the exact callback URL above; do not use wildcards.
-4. Configure the application with the environment-specific **public client ID outside this repository**.
-5. Test successful sign-in, popup close, cancellation, blocked popup, expired session, and opener-loss behavior.
-6. Recheck the registered redirect after changing organization, hostname, repository name, or Pages configuration.
+4. Configure the application from `config/oauth.json`; keep environment-specific service and item identifiers outside the public runtime until they are approved for publication.
+5. Confirm the ArcGIS application item reports client ID `2eURPxapfMdaZiS7` and the exact callback above.
+6. Test successful sign-in, popup close, cancellation, blocked popup, expired session, and opener-loss behavior.
+7. Recheck the registered redirect after changing organization, hostname, repository name, or Pages configuration.
 
 ## Security constraints
 
