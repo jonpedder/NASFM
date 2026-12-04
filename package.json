@@ -1,0 +1,13 @@
+{
+  "name": "nasfm-umbrella-scaffold",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Initial public architecture and static-site scaffold for the NASFM resource coordination program.",
+  "scripts": {
+    "test": "node --test tests/site.test.js",
+    "check": "node --check assets/app.js && node --check tests/site.test.js && node -e \"JSON.parse(require('fs').readFileSync('data-model/nasfm-schema.json','utf8'))\""
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

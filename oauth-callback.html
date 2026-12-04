@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OAuth callback</title></head>
+<body>
+<script>
+(function () {
+  'use strict';
+  if (!window.opener || window.opener.closed) {
+    document.body.textContent = 'Authentication cannot continue because the sign-in window is not connected to its opener.';
+    return;
+  }
+  try {
+    window.opener.require(['esri/identity/IdentityManager'], function (IdentityManager) {
+      IdentityManager.setOAuthResponseHash(location.hash);
+      window.close();
+    });
+  } catch (error) {
+    document.body.textContent = 'Authentication could not be completed. Close this window and try again.';
+  }
+})();
+</script>
+<noscript>JavaScript is required to complete authentication. Close this window and return to the application.</noscript>
+</body>
+</html>

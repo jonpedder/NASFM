@@ -1,0 +1,2 @@
+crosswalk_id,mapping_version,source_system,source_version,source_code,source_label,target_system,target_version,target_code,target_label,relationship_type,context,confidence,review_status,reviewer,reviewed_at,effective_from,effective_to,provenance_reference,notes
+example-remove-before-release,0.0-draft,NERIS,source-version,source-code,Source label,FEMA,target-version,target-code,Target label,CONTEXT_DEPENDENT,Example only,LOW,DRAFT,,,2025-01-01,,reference-uri,Do not infer direct equivalence

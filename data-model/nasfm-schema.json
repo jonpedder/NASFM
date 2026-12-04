@@ -1,0 +1,66 @@
+{
+  "title": "NASFM Resource Coordination Logical Schema",
+  "version": "0.1.0",
+  "status": "initial-scaffold",
+  "purpose": "Technology-neutral project schema; not an ArcGIS REST payload or production registry.",
+  "keyPolicy": "Stable UUID-style business keys; platform object IDs are not integration keys.",
+  "commonFields": ["schema_version", "source_system", "recorded_at", "created_by", "updated_at"],
+  "entities": {
+    "Departments": {
+      "key": "department_id",
+      "required": ["department_id", "name", "state_code", "organization_type", "participation_status", "steward_contact", "verification_status", "verified_at"]
+    },
+    "Resources": {
+      "key": "resource_id",
+      "required": ["resource_id", "department_id", "resource_name", "resource_category", "local_resource_identifier", "ownership_status", "declared_typing_system", "declared_type_code", "home_location_generalized", "active_flag", "effective_from"]
+    },
+    "FEMA_Typing_Crosswalk": {
+      "key": "crosswalk_id",
+      "required": ["crosswalk_id", "mapping_version", "source_system", "source_version", "source_code", "target_system", "target_version", "target_code", "relationship_type", "review_status", "effective_from", "provenance_reference"],
+      "cardinality": "many-to-many"
+    },
+    "Resource_Status_History": {
+      "key": "status_id",
+      "required": ["status_id", "resource_id", "status_code", "readiness_code", "observed_at", "reported_at", "reporter_role", "valid_until", "verification_status", "source_system"],
+      "appendOnly": true
+    },
+    "Eligibility_Credentials": {
+      "key": "credential_id",
+      "required": ["credential_id", "resource_id", "credential_type", "issuer", "credential_reference", "eligibility_code", "effective_from", "expires_at", "verification_status", "verified_at"]
+    },
+    "Incidents": {
+      "key": "incident_id",
+      "required": ["incident_id", "incident_name", "incident_type", "incident_status", "jurisdiction_department_id", "reported_at", "location_generalized", "sensitivity_code"]
+    },
+    "Resource_Requests": {
+      "key": "request_id",
+      "required": ["request_id", "incident_id", "requesting_department_id", "requested_category", "requested_type_system", "requested_type_code", "quantity", "need_by", "report_to_location", "request_status", "priority_code", "requested_at", "requester_role"]
+    },
+    "Assignments": {
+      "key": "assignment_id",
+      "required": ["assignment_id", "request_id", "resource_id", "assignment_status", "decision_code", "authorizing_role", "authorized_at", "effective_from", "report_to_location", "verification_status"]
+    },
+    "Movements": {
+      "key": "movement_id",
+      "required": ["movement_id", "assignment_id", "resource_id", "movement_type", "observed_at", "source_system", "location_precision", "retention_class"]
+    }
+  },
+  "relationships": [
+    ["Departments", "Resources", "one-to-many", "department_id"],
+    ["Resources", "Resource_Status_History", "one-to-many", "resource_id"],
+    ["Resources", "Eligibility_Credentials", "one-to-many", "resource_id"],
+    ["Departments", "Incidents", "one-to-many", "jurisdiction_department_id"],
+    ["Incidents", "Resource_Requests", "one-to-many", "incident_id"],
+    ["Resource_Requests", "Assignments", "one-to-many", "request_id"],
+    ["Resources", "Assignments", "one-to-many", "resource_id"],
+    ["Assignments", "Movements", "one-to-many", "assignment_id"]
+  ],
+  "separations": {
+    "status": "A time-bound operational observation.",
+    "readiness": "An assessed ability to perform a capability.",
+    "eligibility": "A credential and policy result for a context.",
+    "assignment": "An explicit authority decision; not a CAD dispatch command."
+  },
+  "temporalFields": ["observed_at", "reported_at", "recorded_at", "effective_from", "effective_to", "valid_until", "expires_at"],
+  "verificationFields": ["verification_status", "verified_by", "verified_at", "verification_note"]
+}

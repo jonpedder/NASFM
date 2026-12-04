@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Initial NASFM resource coordination program architecture and public project scaffold.">
+  <title>NASFM Resource Coordination Program</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="shell nav-wrap">
+      <a class="brand" href="./" aria-label="NASFM project home"><span class="brand-mark" aria-hidden="true">N</span><span>NASFM <small>Resource Coordination</small></span></a>
+      <nav aria-label="Primary"><a href="#phase-one">Phase I</a><a href="#model">Data model</a><a href="#roadmap">Roadmap</a><a href="#governance">Governance</a></nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <p class="eyebrow">Initial public architecture</p>
+          <h1>A governed umbrella for fire-resource coordination</h1>
+          <p class="lede">A shared program framework for resource discovery, qualification, request intake, and coordination—reusing the existing Resource Request System as an operational component.</p>
+          <div class="actions"><a class="button primary" href="https://jonpedder.github.io/resource-asset-management/">Open current operational app</a><a class="button secondary" href="https://github.com/jonpedder/NASFM">View project repository</a></div>
+        </div>
+        <aside class="notice" aria-labelledby="notice-title"><p class="eyebrow">Boundary</p><h2 id="notice-title">Scaffold, not operations</h2><p>This site is not a production registry, dispatch system, source of record, or live availability display. It contains no operational counts or status feeds.</p></aside>
+      </div>
+    </section>
+
+    <section class="section shell" aria-labelledby="mission-title"><p class="eyebrow">Mission</p><h2 id="mission-title">Build shared understanding without blurring authority</h2><p class="section-intro">Department stewards maintain authoritative facts. Operational workflows add time-bound observations, evidence, and decisions with source, verification, and history preserved.</p></section>
+
+    <section id="phase-one" class="section shell" aria-labelledby="phase-title"><p class="eyebrow">Phase I</p><h2 id="phase-title">Foundation components</h2><div class="card-grid">
+      <article><h3>Hub Premium</h3><p>Public and member-facing gateway for trusted content, participation, and program guidance.</p></article>
+      <article><h3>Survey123 workflows</h3><p>Separate forms for registry stewardship, status observations, and resource requests.</p></article>
+      <article><h3>Shared services</h3><p>Governed feature services and tables with stable identifiers, domains, history, and department boundaries.</p></article>
+      <article><h3>Native Dashboards</h3><p>Role-aware readiness and workflow views that expose freshness and verification state.</p></article>
+      <article><h3>Crosswalk and ETL</h3><p>Versioned many-to-many NERIS–FEMA mappings with provenance and review, not forced equivalence.</p></article>
+      <article><h3>Workflow Manager</h3><p>Verification, exception handling, approvals, and auditable handoffs to responsible authorities.</p></article>
+    </div></section>
+
+    <section id="model" class="section band"><div class="shell"><p class="eyebrow">Shared data model</p><h2>Clear separation of facts, observations, evidence, and decisions</h2><div class="model-flow" aria-label="Data model sequence"><span>Departments</span><span>Resources</span><span>Status history</span><span>Credentials</span><span>Requests</span><span>Assignments</span><span>Movements</span></div><p>Incidents provide context; the versioned crosswalk supports translation. Status, readiness, and eligibility remain distinct so a green indicator cannot be mistaken for deployment authority.</p><a class="text-link" href="data-model/README.md">Read the data-model guide</a></div></section>
+
+    <section id="roadmap" class="section shell" aria-labelledby="roadmap-title"><p class="eyebrow">Roadmap</p><h2 id="roadmap-title">Progressive capability, explicit gates</h2><ol class="timeline"><li><strong>Phase I · Foundation</strong><span>Governance, registry, status, requests, dashboards, crosswalk, and verification workflow.</span></li><li><strong>Phase II · Automation</strong><span>Validated integrations, ETL, notifications, quality controls, and measured pilots.</span></li><li><strong>Phase III · AVL and Velocity</strong><span>Optional telemetry only after policy, licensing, retention, consent, and security approvals.</span></li></ol></section>
+
+    <section id="governance" class="section band"><div class="shell split"><div><p class="eyebrow">Governance</p><h2>Availability is not dispatch</h2><p>Visibility does not reserve, assign, deploy, or guarantee a resource. Department edit boundaries, named stewards, verification metadata, audit history, minimum-necessary data, and retention rules are core design requirements.</p></div><div><h3>Licensing dependencies</h3><ul><li>ArcGIS Hub Premium and organizational identity</li><li>Survey123, Dashboards, and hosted data services</li><li>Workflow Manager for governed work orchestration</li><li>ArcGIS Velocity only for approved Phase III telemetry</li><li>Partner systems and hosting under separate agreements</li></ul></div></div></section>
+
+    <section class="section shell" aria-labelledby="oauth-title"><p class="eyebrow">Application registration</p><h2 id="oauth-title">Primary OAuth redirect URL</h2><p>Register this exact HTTPS callback for the popup-based ArcGIS JS API sign-in flow.</p><div class="copy-row"><code id="oauth-url">https://jonpedder.github.io/NASFM/oauth-callback.html</code><button id="copy-oauth" class="button secondary" type="button" aria-describedby="copy-status">Copy URL</button></div><p id="copy-status" class="copy-status" role="status" aria-live="polite"></p><p><a class="text-link" href="deployment/oauth.md">Read OAuth deployment guidance</a></p></section>
+  </main>
+
+  <footer><div class="shell"><p>NASFM Resource Coordination Program · Initial architecture/scaffold · <span id="year"></span></p><p>Do not use this site as a dispatch authority or live source of resource availability.</p></div></footer>
+</body>
+</html>
