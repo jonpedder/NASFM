@@ -5,7 +5,7 @@
   "description": "ArcGIS-supported NASFM resource coordination prototype and implementation scaffold.",
   "scripts": {
     "test": "node --test tests/site.test.js prototype/tests/*.test.js",
-    "check": "node --check assets/app.js && node --check tests/site.test.js && node --check prototype/src/app.js && node --check prototype/src/approval.js && node -e \"const fs=require('fs');JSON.parse(fs.readFileSync('data-model/nasfm-schema.json','utf8'));JSON.parse(fs.readFileSync('config/oauth.json','utf8'));JSON.parse(fs.readFileSync('prototype/app-config.json','utf8'))\""
+    "check": "node --check assets/app.js && node --check tests/site.test.js && node --check prototype/src/app.js && node --check prototype/src/approval.js && node --check prototype/src/neris-equipment.js && node -e \"const fs=require('fs');JSON.parse(fs.readFileSync('data-model/nasfm-schema.json','utf8'));JSON.parse(fs.readFileSync('config/oauth.json','utf8'));JSON.parse(fs.readFileSync('prototype/app-config.json','utf8'))\""
   },
   "engines": {
     "node": ">=22"
